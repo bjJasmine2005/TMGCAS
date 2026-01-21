@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissions | TMG College of Arts & Science</title>
+
+<style>
+:root{
+  --primary:#5A0E24;
+  --secondary:#76153C;
+  --accent:#BF124D;
+  --highlight:#67B2D8;
+  --light:#f6f6f6;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", system-ui, sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{color:#222;line-height:1.7}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;width:100%;
+  z-index:1000;
+  background:var(--primary);
+}
+
+.nav{
+  max-width:1400px;
+  margin:auto;
+  padding:12px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#fff;
+}
+
+.brand img{height:48px}
+.brand h1{font-size:18px;font-weight:600}
+.brand span{font-size:12px;color:var(--highlight)}
+
+.nav ul{
+  list-style:none;
+  display:flex;
+  gap:26px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.nav a:hover{color:var(--highlight)}
+
+.menu{
+  display:none;
+  font-size:26px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ================= HERO ================= */
+.page-hero{
+  height:60vh;
+  padding-top:90px;
+  background:
+    linear-gradient(to right,rgba(90,14,36,.95),rgba(118,21,60,.9)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+}
+
+.page-hero-inner{
+  max-width:1400px;
+  margin:auto;
+  padding:0 24px;
+  color:white;
+}
+
+.page-hero h2{
+  font-size:clamp(36px,5vw,56px);
+}
+
+.page-hero p{
+  margin-top:16px;
+  max-width:750px;
+  font-size:18px;
+}
+.page-hero button{
+  padding:16px 48px;
+  border:none;
+  border-radius:36px;
+  font-size:16px;
+  font-weight:700;
+  background:var(--highlight);
+  color:var(--primary);
+}
+
+/* ================= COMMON ================= */
+section{padding:100px 24px}
+.container{max-width:1200px;margin:auto}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h3{
+  font-size:38px;
+  color:var(--primary);
+}
+
+.section-title span{color:var(--accent)}
+
+/* ================= ADMISSION CONTENT ================= */
+.admission-box{
+  background:white;
+  padding:50px;
+  border-radius:26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.1);
+  margin-bottom:60px;
+}
+
+.admission-box p{
+  font-size:17px;
+  margin-bottom:14px;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.step{
+  background:var(--light);
+  padding:40px;
+  border-radius:22px;
+  border-left:6px solid var(--accent);
+}
+
+.step h4{
+  color:var(--secondary);
+  margin-bottom:10px;
+}
+
+/* ================= CTA ================= */
+.cta{
+  background:linear-gradient(to right,var(--primary),var(--accent));
+  color:white;
+  text-align:center;
+}
+
+.cta h3{
+  font-size:42px;
+}
+
+.cta p{
+  margin:18px auto 32px;
+  max-width:700px;
+}
+
+.cta button{
+  padding:16px 48px;
+  border:none;
+  border-radius:36px;
+  font-size:16px;
+  font-weight:700;
+  background:var(--highlight);
+  color:var(--primary);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:var(--primary);
+  color:white;
+  padding:60px 24px;
+}
+
+.footer{
+  max-width:1400px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.footer h4{
+  color:var(--highlight);
+  margin-bottom:12px;
+}
+
+.footer a{
+  display:block;
+  color:#eee;
+  text-decoration:none;
+  margin-bottom:6px;
+}
+
+.footer a:hover{color:var(--highlight)}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:35px;
+  font-size:14px;
+  color:#ddd;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .nav ul{
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    background:var(--secondary);
+    flex-direction:column;
+    display:none;
+  }
+  .nav ul.show{display:flex}
+  .nav li{text-align:center;padding:15px}
+  .menu{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="assets/tmgcas-logo.png">
+      <div>
+        <h1>TMG College of Arts & Science</h1>
+        <span>Affiliated to the University of Madras</span>
+      </div>
+    </div>
+
+    <div class="menu" onclick="toggle()">☰</div>
+
+    <ul id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h2>Admissions</h2>
+    <p>
+      Begin your academic journey at TMG College of Arts & Science
+      through a transparent and student-friendly admission process.
+    </p><br>
+    <button style="" onclick="window.location.href='apply.html'">Apply Now</button>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h3>Admission <span>Overview</span></h3>
+    </div>
+
+    <div class="admission-box">
+      <p>
+        Admissions at TMG College of Arts & Science are conducted in accordance
+        with the norms and regulations prescribed by the Government of Tamil Nadu
+        and the University of Madras.
+      </p>
+      <p>
+        The institution follows a fair and transparent admission process,
+        ensuring equal opportunity for all eligible candidates. Selection is
+        primarily based on academic merit and availability of seats.
+      </p>
+    </div>
+
+    <div class="section-title">
+      <h3>Admission <span>Process</span></h3>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h4>Step 1 – Application</h4>
+        <p>Obtain and submit the application form with required documents.</p>
+      </div>
+      <div class="step">
+        <h4>Step 2 – Verification</h4>
+        <p>Academic records and eligibility criteria are verified.</p>
+      </div>
+      <div class="step">
+        <h4>Step 3 – Selection</h4>
+        <p>Selection is based on merit and institutional guidelines.</p>
+      </div>
+      <div class="step">
+        <h4>Step 4 – Confirmation</h4>
+        <p>Selected candidates confirm admission by fee payment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h3>Admissions Open</h3>
+  <p>
+    Applications are invited for Undergraduate and Postgraduate programmes.
+    For details, contact the admissions office.
+  </p>
+  <button onclick="window.location.href='apply.html'">Apply Now</button>
+
+</section>
+
+<footer>
+  <div class="footer">
+    <div>
+      <h4>TMG College of Arts & Science</h4>
+      <p>
+        No : 85, Mudichur Road, Manimangalam,<br>
+        Near Tambaram, Chennai – 601301.
+      </p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 94444 08047</p>
+      <p>✉️ principaltmgcollege@gmail.com</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 TMG College of Arts & Science. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+function toggle(){
+  document.getElementById("nav").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

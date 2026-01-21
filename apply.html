@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply | TMG College of Arts & Science</title>
+
+<style>
+:root{
+  --primary:#5A0E24;
+  --secondary:#76153C;
+  --accent:#BF124D;
+  --highlight:#67B2D8;
+  --light:#f6f6f6;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", system-ui, sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{color:#222;line-height:1.7}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;width:100%;
+  z-index:1000;
+  background:var(--primary);
+}
+
+.nav{
+  max-width:1400px;
+  margin:auto;
+  padding:12px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#fff;
+}
+
+.brand img{height:48px}
+.brand h1{font-size:18px;font-weight:600}
+.brand span{font-size:12px;color:var(--highlight)}
+
+.nav ul{
+  list-style:none;
+  display:flex;
+  gap:26px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.nav a:hover{color:var(--highlight)}
+
+.menu{
+  display:none;
+  font-size:26px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* HERO */
+.page-hero{
+  height:50vh;
+  padding-top:90px;
+  background:
+    linear-gradient(to right,rgba(90,14,36,.95),rgba(118,21,60,.9)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+}
+
+.page-hero-inner{
+  max-width:1400px;
+  margin:auto;
+  padding:0 24px;
+  color:white;
+}
+
+.page-hero h2{
+  font-size:clamp(36px,5vw,54px);
+}
+
+.page-hero p{
+  margin-top:14px;
+  max-width:700px;
+  font-size:18px;
+}
+
+/* COMMON */
+section{padding:100px 24px}
+.container{max-width:900px;margin:auto}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.section-title h3{
+  font-size:36px;
+  color:var(--primary);
+}
+
+.section-title span{color:var(--accent)}
+
+/* FORM */
+.form-box{
+  background:white;
+  padding:50px;
+  border-radius:26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.1);
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.form-box label{
+  display:block;
+  margin-bottom:6px;
+  font-weight:600;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea{
+  width:100%;
+  padding:12px 14px;
+  margin-bottom:20px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+.form-box textarea{
+  resize:none;
+  height:120px;
+}
+
+.form-box button{
+  padding:16px 44px;
+  border:none;
+  border-radius:32px;
+  background:var(--highlight);
+  color:var(--primary);
+  font-weight:700;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:var(--primary);
+  color:white;
+  padding:60px 24px;
+}
+
+.footer{
+  max-width:1400px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.footer h4{
+  color:var(--highlight);
+  margin-bottom:12px;
+}
+
+.footer a{
+  display:block;
+  color:#eee;
+  text-decoration:none;
+  margin-bottom:6px;
+}
+
+.footer a:hover{color:var(--highlight)}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:35px;
+  font-size:14px;
+  color:#ddd;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .form-row{grid-template-columns:1fr}
+  .nav ul{
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    background:var(--secondary);
+    flex-direction:column;
+    display:none;
+  }
+  .nav ul.show{display:flex}
+  .nav li{text-align:center;padding:15px}
+  .menu{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="assets/tmgcas-logo.png">
+      <div>
+        <h1>TMG College of Arts & Science</h1>
+        <span>Affiliated to the University of Madras</span>
+      </div>
+    </div>
+
+    <div class="menu" onclick="toggle()">☰</div>
+
+    <ul id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h2>Apply for Admission</h2>
+    <p>
+      Submit your application to begin your academic journey
+      at TMG College of Arts & Science.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h3>Application <span>Form</span></h3>
+    </div>
+
+    <div class="form-box">
+      <form>
+        <div class="form-row">
+          <div>
+            <label>Applicant Name</label>
+            <input type="text" required>
+          </div>
+          <div>
+            <label>Date of Birth</label>
+            <input type="date" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Email Address</label>
+            <input type="email" required>
+          </div>
+          <div>
+            <label>Mobile Number</label>
+            <input type="tel" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Programme Level</label>
+            <select required>
+              <option value="">Select</option>
+              <option>Undergraduate (UG)</option>
+              <option>Postgraduate (PG)</option>
+            </select>
+          </div>
+          <div>
+            <label>Course Applied For</label>
+            <select required>
+              <option value="">Select Course</option>
+              <option>B.Com</option>
+              <option>B.Com – CS</option>
+              <option>B.Com – ISM</option>
+              <option>BBA</option>
+              <option>B.Sc. Computer Science</option>
+              <option>BCA</option>
+              <option>B.Sc. Mathematics</option>
+              <option>B.Sc. Hotel Catering & Management</option>
+              <option>B.Sc. Electronic Science</option>
+              <option>M.Com</option>
+              <option>M.Sc. IT</option>
+              <option>M.Sc. Computer Science</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Address</label>
+        <textarea placeholder="Enter your full address"></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer">
+    <div>
+      <h4>TMG College of Arts & Science</h4>
+      <p>
+        No : 85, Mudichur Road, Manimangalam,<br>
+        Near Tambaram, Chennai – 601301.
+      </p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 94444 08047</p>
+      <p>✉️ principaltmgcollege@gmail.com</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 TMG College of Arts & Science. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+function toggle(){
+  document.getElementById("nav").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

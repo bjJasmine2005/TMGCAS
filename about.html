@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | TMG College of Arts & Science</title>
+
+<style>
+:root{
+  --primary:#5A0E24;
+  --secondary:#76153C;
+  --accent:#BF124D;
+  --highlight:#67B2D8;
+  --light:#f6f6f6;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", system-ui, sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{color:#222;line-height:1.7}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;width:100%;
+  z-index:1000;
+  background:var(--primary);
+}
+
+.nav{
+  max-width:1400px;
+  margin:auto;
+  padding:12px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#fff;
+}
+
+.brand img{height:48px}
+.brand h1{font-size:18px;font-weight:600}
+.brand span{font-size:12px;color:var(--highlight)}
+
+.nav ul{
+  list-style:none;
+  display:flex;
+  gap:26px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.nav a:hover{color:var(--highlight)}
+
+.menu{
+  display:none;
+  font-size:26px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* ================= PAGE HERO ================= */
+.page-hero{
+  height:60vh;
+  padding-top:90px;
+  background:
+    linear-gradient(to right,rgba(90,14,36,.95),rgba(118,21,60,.9)),
+    url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+}
+
+.page-hero-inner{
+  max-width:1400px;
+  margin:auto;
+  padding:0 24px;
+  color:white;
+}
+
+.page-hero h2{
+  font-size:clamp(38px,5vw,56px);
+}
+
+.page-hero p{
+  margin-top:18px;
+  max-width:750px;
+  font-size:18px;
+}
+
+/* ================= COMMON ================= */
+section{padding:100px 24px}
+.container{max-width:1200px;margin:auto}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h3{
+  font-size:38px;
+  color:var(--primary);
+}
+
+.section-title span{color:var(--accent)}
+
+/* ================= HISTORY ================= */
+.history{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  align-items:center;
+}
+
+.history p{font-size:17px}
+
+.history img{
+  width:100%;
+  border-radius:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+/* ================= PROFILE ================= */
+.profile{
+  background:var(--light);
+}
+
+.profile-box{
+  background:white;
+  padding:50px;
+  border-radius:26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.1);
+}
+
+.profile-box p{font-size:17px}
+
+/* ================= MISSION ================= */
+.mission-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.mission{
+  background:white;
+  padding:40px;
+  border-radius:22px;
+  border-left:6px solid var(--accent);
+  box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+/* ================= EXPERIENCE ================= */
+.experience{
+  background:linear-gradient(to right,var(--secondary),var(--accent));
+  color:white;
+  text-align:center;
+  padding:90px 24px;
+}
+
+.experience h3{
+  font-size:42px;
+  color:var(--highlight);
+}
+
+/* ================= EMBLEM ================= */
+.emblem{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.emblem img{
+  width:100%;
+  border-radius:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+.emblem h4{
+  color:var(--secondary);
+  margin-bottom:14px;
+}
+
+.motto{
+  font-size:24px;
+  font-weight:700;
+  color:var(--accent);
+  margin-top:20px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:var(--primary);
+  color:white;
+  padding:60px 24px;
+}
+
+.footer{
+  max-width:1400px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+}
+
+.footer h4{
+  color:var(--highlight);
+  margin-bottom:12px;
+}
+
+.footer a{
+  display:block;
+  color:#eee;
+  text-decoration:none;
+  margin-bottom:6px;
+}
+
+.footer a:hover{color:var(--highlight)}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:35px;
+  font-size:14px;
+  color:#ddd;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:900px){
+  .history,.emblem{grid-template-columns:1fr}
+  .nav ul{
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    background:var(--secondary);
+    flex-direction:column;
+    display:none;
+  }
+  .nav ul.show{display:flex}
+  .nav li{text-align:center;padding:15px}
+  .menu{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="assets/tmgcas-logo.png">
+      <div>
+        <h1>TMG College of Arts & Science</h1>
+        <span>Affiliated to the University of Madras</span>
+      </div>
+    </div>
+
+    <div class="menu" onclick="toggle()">☰</div>
+
+    <ul id="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="academics.html">Academics</a></li>
+     
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h2>About the Institution</h2>
+    <p>Building academic excellence and human values through disciplined education.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h3>History of <span>TMG</span></h3>
+    </div>
+    <div class="history">
+      <p>
+        TMG College of Arts & Science is a unit of Vinayaka Trust committed to the cause of
+        establishing institutions with academic excellence and a higher protocol of human values.
+        The MIET Group of Institutions, established for a better life through technology for more
+        than two decades, is managed by this trust.
+        <br><br>
+        The college is located in a lush locale near Tambaram, about five kilometers from
+        Tambaram Railway Station. The environment is congenial for advanced comprehensive education,
+        supported by infrastructure such as spacious classrooms, state-of-the-art laboratories,
+        library, cafeteria, and indoor and outdoor sports facilities.
+      </p>
+      <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b">
+    </div>
+  </div>
+</section>
+
+<section class="profile">
+  <div class="container">
+    <div class="section-title">
+      <h3>Institutional <span>Profile</span></h3>
+    </div>
+    <div class="profile-box">
+      <p>
+        TMG College of Arts & Science is a private, unaided and co-educational institution
+        approved by the Government of Tamil Nadu and affiliated to the University of Madras.
+        The prime aim of the institution is to fashion students distinguished by moral etiquette,
+        noted by peer leadership performance, and excellent manifestation of discipline,
+        meeting the developing needs of education.
+        <br><br>
+        Our services and processes facilitate a strong quality foundation for remarkable careers.
+        We shape our students to become not seekers, but creators of professions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h3>Our <span>Mission</span></h3>
+    </div>
+    <div class="mission-grid">
+      <div class="mission">To educate poor and needy students and shape them as disciplined citizens of our great country.</div>
+      <div class="mission">To impart necessary soft skills and communication skills with a positive attitude.</div>
+      <div class="mission">To train students to become entrepreneurs and readily employable professionals.</div>
+      <div class="mission">To encourage interdisciplinary knowledge and understanding leading to achievements.</div>
+      <div class="mission">To shape students to become creators of professions, not merely seekers.</div>
+    </div>
+  </div>
+</section>
+
+<section class="experience">
+  <h3>20+ Years of Educational Experience</h3>
+  <p>Driven by trust, commitment, and academic excellence.</p>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h3>Emblem & <span>Motto</span></h3>
+    </div>
+    <div class="emblem">
+      <div>
+        <h4>College Emblem</h4>
+        <p>
+          The emblem of the college is a graphic representation of the power of knowledge.
+          With knowledge and education, one’s potential and ability to succeed in the pursuit
+          of objectives are significantly enhanced.
+        </p>
+        <div class="motto">“Knowledge is Power”</div>
+      </div>
+      <img src="assets/tmgcas-logo.png">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer">
+    <div>
+      <h4>TMG College of Arts & Science</h4>
+      <p>
+        No : 85, Mudichur Road, Manimangalam,<br>
+        Near Tambaram, Chennai – 601301.
+      </p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📞 +91 94444 08047</p>
+      <p>✉️ principaltmgcollege@gmail.com</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a>
+      
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 TMG College of Arts & Science. All Rights Reserved.
+  </div>
+</footer>
+
+<script>
+function toggle(){
+  document.getElementById("nav").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
